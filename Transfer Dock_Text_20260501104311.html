@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دعوة زفاف</title>
+
+<style>
+body {
+  margin:0;
+  font-family: 'Cairo', sans-serif;
+  background:#0d0d0d;
+  color:white;
+  text-align:center;
+}
+
+#door {
+  height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  font-size:30px;
+  background:linear-gradient(135deg,#111,#333);
+}
+
+#invitation {
+  display:none;
+  padding:20px;
+}
+
+h1 {
+  font-size:40px;
+  margin-bottom:10px;
+}
+
+.countdown {
+  font-size:24px;
+  margin:20px 0;
+}
+
+.btn {
+  display:inline-block;
+  margin:10px;
+  padding:12px 20px;
+  background:#d4af37;
+  color:black;
+  text-decoration:none;
+  border-radius:8px;
+}
+
+input {
+  padding:10px;
+  width:200px;
+  margin:5px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="door" onclick="openDoor()">
+🚪 اضغط لفتح الدعوة
+</div>
+
+<div id="invitation">
+  <h1>أحمد & نورهان</h1>
+  <p>يسرنا دعوتكم لحضور حفل زفافنا</p>
+
+  <p>📅 3 / 6 / 2026</p>
+  <p>📍 كافيه لافا</p>
+
+  <div class="countdown" id="countdown"></div>
+
+  <a class="btn" href="https://maps.app.goo.gl/EYrHwUNJXBzxMFXDA" target="_blank">
+    📍 عرض اللوكيشن
+  </a>
+
+  <br>
+
+  <h3>تأكيد الحضور</h3>
+  <input type="text" placeholder="اسمك">
+  <br>
+  <a class="btn" href="#">تأكيد الحضور</a>
+
+</div>
+
+<audio id="music" src="https://www.bensound.com/bensound-music/bensound-romantic.mp3"></audio>
+
+<script>
+function openDoor() {
+  document.getElementById("door").style.display = "none";
+  document.getElementById("invitation").style.display = "block";
+  document.getElementById("music").play();
+}
+
+// Countdown
+var countDownDate = new Date("June 3, 2026 20:00:00").getTime();
+
+var x = setInterval(function() {
+
+  var now = new Date().getTime();
+  var distance = countDownDate - now;
+
+  var days = Math.floor(distance / (1000 * 60 * 60 * 24));
+  var hours = Math.floor((distance % (1000*60*60*24))/(1000*60*60));
+  var minutes = Math.floor((distance % (1000*60*60))/(1000*60));
+
+  document.getElementById("countdown").innerHTML =
+  "متبقي: " + days + " يوم " + hours + " ساعة " + minutes + " دقيقة";
+
+}, 1000);
+</script>
+
+</body>
+</html>
